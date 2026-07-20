@@ -1,0 +1,33 @@
+info:
+  name: Delete Bucket
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{OSS_API_URL}}/buckets/{{bucketKey}}"
+  auth: inherit
+
+runtime:
+  variables:
+    - name: bucketKey
+      value: ""
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Deletes the specified bucket. Only the application that owns the bucket can call this operation. All other applications that call this operation will receive a “403 Forbidden” error.
+
+  The initial processing of a bucket deletion request can be time-consuming. So, we recommend only deleting buckets containing a few objects, like those typically used for acceptance testing and prototyping.
+
+  > [!NOTE]
+  > Bucket keys of deleted buckets will not be immediately available for reuse.
+
+  > [!TIP]
+  > You can use the Protect Bucket operation to prevent accidental deletion.
+
+  Required Scope: `bucket:delete`

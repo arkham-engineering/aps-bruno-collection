@@ -1,0 +1,10 @@
+info:
+  name: Buckets
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+  variables:
+    - name: BASE_PATH
+      value: "{{API_URL}}/oss/v2/buckets"

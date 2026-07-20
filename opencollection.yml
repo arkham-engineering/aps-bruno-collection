@@ -1,0 +1,69 @@
+opencollection: 1.0.0
+
+info:
+  name: Autodesk Platform Services (APS)
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: APS_API_URL
+      value: https://developer.api.autodesk.com
+    - name: OSS_API_URL
+      value: "{{APS_API_URL}}/oss/v2"
+    - name: AUTH_API_URL
+      value: "{{APS_API_URL}}/authentication/v2"
+  scripts:
+    - type: before-request
+      code: |-
+        const clientIdKey = 'CLIENT_ID';
+        const clientSecretKey = 'CLIENT_SECRET';
+        if (bru.hasEnvVar(clientIdKey) && bru.hasEnvVar(clientSecretKey)) {
+          const clientId = bru.getEnvVar(clientIdKey);
+          const clientSecret = bru.getEnvVar(clientSecretKey);
+          bru.setEnvVar(clientIdKey, clientId);
+          bru.setEnvVar(clientSecretKey, clientSecret); 
+        }
+
+docs:
+  content: |-
+    # Bruno Collection for Autodesk Platform Services (APS)
+
+    ## Getting Started
+
+    The collection is setup to use environment variables for client authentication. Environment variables can be provided using a [DotEnv (.env) file](https://docs.usebruno.com/secrets-management/dotenv-file) in the collection directory. The projet's `gitignore` is already configrured to omit these files so that secrets are not accidently committed. The file should have the following entries:
+
+    ```env
+    APS_CLIENT_ID="value-of-application-client-id"
+    APS_CLIENT_SECRET="value-of-application-client-secret"
+    ```
+
+    Alternatively, the client ID and secret for authentication can be provided using secret variables in the provided `Testing` environement. This environment includes secret variables for `CLIENT_ID` and `CLIENT_SECRET`. Bruno automatically manages these secrets internally and ensures their values are not included in the collection.
+
+    ## Resources
+
+    ### Bruno
+      
+      - [Bruno | DotEnv File](https://docs.usebruno.com/secrets-management/dotenv-file)
+      - [Bruno | Secret Variables](https://docs.usebruno.com/secrets-management/secret-variables)
+
+    ### Autodesk
+      
+      - [APS | Getting Started Guide](https://get-started.aps.autodesk.com/)
+      - [APS | Data Management REST API Reference](https://aps.autodesk.com/en/docs/data/v2/reference/http/)
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

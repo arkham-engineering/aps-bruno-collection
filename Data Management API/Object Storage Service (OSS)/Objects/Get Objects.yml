@@ -1,0 +1,48 @@
+info:
+  name: Get Objects
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{OSS_API_URL}}/buckets/{{bucketKey}}/objects"
+  params:
+    - name: limit
+      value: "10"
+      type: query
+      disabled: true
+    - name: beginsWith
+      value: ""
+      type: query
+      disabled: true
+    - name: startAt
+      value: ""
+      type: query
+      disabled: true
+  auth: inherit
+
+runtime:
+  variables:
+    - name: bucketKey
+      value: ""
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ## Summary
+
+  Retrieves a list of objects in the specified bucket. Only the application that owns the bucket can call this operation. All other applications that call this operation will receive a “403 Forbidden” error.
+
+  Required Scope: `data:read`
+
+  ## Parameters
+
+  | Name | Type | Description |
+  | ---- | ---- | ----------- |
+  | limit | int | The maximum number of items to return per page. This parameter controls pagination by limiting the size of each response. Acceptable values: 1-100. Default value: 10. |
+  | beginsWith | string | Filters the results by the value you specify. Only the objects with their objectKey beginning with the specified string are returned. |
+  | startAt | string | The ID of the last item from the previous result set. Use this parameter to retrieve the next page of results by starting from the item immediately following the specified ID. |
