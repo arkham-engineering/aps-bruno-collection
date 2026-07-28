@@ -1,0 +1,88 @@
+info:
+  name: Get Objects
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{OSS_API_URL}}/buckets/:bucketKey/objects"
+  params:
+    - name: limit
+      value: "10"
+      type: query
+      disabled: true
+    - name: beginsWith
+      value: ""
+      type: query
+      disabled: true
+    - name: startAt
+      value: ""
+      type: query
+      disabled: true
+    - name: bucketKey
+      value: "{{?Bucket Key}}"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    description: Successful request. The requested objects were successfully retrieved.
+    request:
+      url: "{{OSS_API_URL}}/buckets/:bucketKey/objects"
+      method: GET
+      params:
+        - name: limit
+          value: "10"
+          type: query
+          disabled: true
+        - name: beginsWith
+          value: ""
+          type: query
+          disabled: true
+        - name: startAt
+          value: ""
+          type: query
+          disabled: true
+        - name: bucketKey
+          value: "{{?Bucket Key}}"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: |-
+          {
+            "items" : [
+              {
+                "bucketKey" : "bucket-1",
+                "objectKey" : "object-1.txt",
+                "objectId" : "urn:adsk.objects:os.object:apptestbucket/object-1.txt",
+                "sha1" : "cdbf71bfc07cbc18372a5dd4b6e161463cb7fd35",
+                "size" : 7,
+                "location" : "https://developer.api.autodesk.com/oss/v2/buckets/bucket-1/objects/object-1.txt"
+              }
+            ],
+            "next" : "https://developer.api.autodesk.com/oss/v2/buckets/bucket-1/objects?startAt=object-1.txt&limit=1"
+          }
+
+docs: |-
+  ## Summary
+
+  Retrieves a list of objects in the specified bucket. Only the application that owns the bucket can call this operation. All other applications that call this operation will receive a “403 Forbidden” error.
+
+  Required Scope: `data:read`
+
+  ## Parameters
+
+  | Name | Type | Description |
+  | ---- | ---- | ----------- |
+  | limit | int | The maximum number of items to return per page. This parameter controls pagination by limiting the size of each response. Acceptable values: 1-100. Default value: 10. |
+  | beginsWith | string | Filters the results by the value you specify. Only the objects with their objectKey beginning with the specified string are returned. |
+  | startAt | string | The ID of the last item from the previous result set. Use this parameter to retrieve the next page of results by starting from the item immediately following the specified ID. |

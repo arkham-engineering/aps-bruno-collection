@@ -1,0 +1,46 @@
+info:
+  name: Protect Bucket
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{OSS_API_URL}}/buckets/:bucketKey/protect"
+  params:
+    - name: bucketKey
+      value: "{{?Bucket Key}}"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "protection": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{OSS_API_URL}}/buckets"
+      method: POST
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""
+
+docs: |-
+  Modifies the protection status of the specified bucket. When you protect a bucket, it cannot be deleted until you explicitly unprotect it. When you unprotect a bucket, it becomes eligible for deletion again.
+
+  You must be the owner of the bucket or have appropriate permissions to modify bucket protection settings.
+
+  This operation is idempotent. Protecting an already protected bucket or unprotecting an already unprotected bucket will not result in an error.
+
+  The protection status change takes effect immediately upon successful completion of the operation.

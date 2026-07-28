@@ -1,7 +1,7 @@
 info:
   name: Object Storage Service (OSS)
   type: folder
-  seq: 4
+  seq: 2
 
 request:
   auth:
@@ -12,7 +12,7 @@ request:
       clientId: "{{APS_CLIENT_ID}}"
       clientSecret: "{{APS_CLIENT_SECRET}}"
       placement: body
-    scope: bucket:create bucket:delete bucket:read bucket:update data:create data:read data:search data:write
+    scope: bucket:create bucket:delete bucket:read bucket:update data:create data:read data:search data:write viewables:read
     additionalParameters:
       accessTokenRequest:
         - name: grant_type

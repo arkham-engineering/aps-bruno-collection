@@ -1,0 +1,50 @@
+info:
+  name: Copy Object
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{OSS_API_URL}}/buckets/:bucketKey/objects/:sourceObjectKey/copyto/:destinationObjectKey"
+  params:
+    - name: bucketKey
+      value: "{{?Bucket Key}}"
+      type: path
+    - name: sourceObjectKey
+      value: "{{?Source Object Key}}"
+      type: path
+    - name: destinationObjectKey
+      value: "{{?Destination Object Key}}"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    description: Successful request. The object was successfully copied.
+    request:
+      url: "{{OSS_API_URL}}/buckets/:bucketKey/objects/:sourceObjectKey/copyto/:destinationObjectKey"
+      method: PUT
+      params:
+        - name: bucketKey
+          value: "{{?Bucket Key}}"
+          type: path
+        - name: sourceObjectKey
+          value: "{{?Source Object Key}}"
+          type: path
+        - name: destinationObjectKey
+          value: "{{?Destination Object Key}}"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""
+
+docs: Creates a copy of the specified object within the bucket.

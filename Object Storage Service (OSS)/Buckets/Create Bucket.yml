@@ -1,0 +1,122 @@
+info:
+  name: Create Bucket
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{OSS_API_URL}}/buckets"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: x-ads-region
+      value: US
+      disabled: true
+  body:
+    type: json
+    data: |-
+      {
+        "bucketKey": "{{bucketKey}}",
+        "policyKey": "{{policyKey}}"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: bucketKey
+      value: "{{?bucketKey}}"
+    - name: policyKey
+      value: persistent
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    description: Successful request. The bucket was successfully created.
+    request:
+      url: "{{OSS_API_URL}}/buckets"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: x-ads-region
+          value: US
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "bucketKey": "{{bucketKey}}",
+            "policyKey": "{{policyKey}}"
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""
+  - name: "400"
+    description: Bad request.
+    request:
+      url: "{{OSS_API_URL}}/buckets"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: x-ads-region
+          value: US
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "bucketKey": "{{bucketKey}}",
+            "policyKey": "{{policyKey}}"
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: |-
+          {
+            "reason": "Valid field 'bucketKey' must be of the form  [-_.a-z0-9]{3,128}"
+          }
+  - name: "409"
+    description: Conflict. The specified bucket key already exists.
+    request:
+      url: "{{OSS_API_URL}}/buckets"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: x-ads-region
+          value: US
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "bucketKey": "{{bucketKey}}",
+            "policyKey": "{{policyKey}}"
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: |-
+          {
+            "reason": "Bucket already exists"
+          }
+
+docs: |-
+  Creates a new bucket.
+
+  Buckets are virtual containers within the Object Storage Service (OSS), which you can use to store and manage objects (files) in the cloud. The application creating the bucket is the owner of the bucket.
+
+  **Note:** Do not use this operation to create buckets for BIM360 Document Management. Use [`POST projects/{project_id}/storage`](https://aps.autodesk.com/en/docs/data/v2/reference/http/projects-project_id-storage-POST) instead. For details, see [Upload Files to BIM 360 Document Management](https://aps.autodesk.com/en/docs/bim360/v1/tutorials/document-management/upload-document).

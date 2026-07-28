@@ -1,0 +1,44 @@
+info:
+  name: Delete Object
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{OSS_API_URL}}/buckets/:bucketKey/objects/:objectKey"
+  params:
+    - name: bucketKey
+      value: "{{?Bucket Key}}"
+      type: path
+    - name: objectKey
+      value: "{{?Object Key}}"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    description: Successful request. The object was successfully deleted.
+    request:
+      url: "{{OSS_API_URL}}/buckets/:bucketKey/objects/:objectKey"
+      method: DELETE
+      params:
+        - name: bucketKey
+          value: "{{?Bucket Key}}"
+          type: path
+        - name: objectKey
+          value: "{{?Object Key}}"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""
+
+docs: Deletes the specified object from the bucket.

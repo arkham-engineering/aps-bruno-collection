@@ -5,19 +5,30 @@ info:
 
 http:
   method: DELETE
-  url: "{{OSS_API_URL}}/buckets/{{bucketKey}}"
-  auth: inherit
-
-runtime:
-  variables:
+  url: "{{OSS_API_URL}}/buckets/:bucketKey"
+  params:
     - name: bucketKey
-      value: ""
+      value: "{{?Bucket Key}}"
+      type: path
+  auth: inherit
 
 settings:
   encodeUrl: true
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{OSS_API_URL}}/buckets/{{bucketKey}}"
+      method: DELETE
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""
 
 docs: |-
   Deletes the specified bucket. Only the application that owns the bucket can call this operation. All other applications that call this operation will receive a “403 Forbidden” error.

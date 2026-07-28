@@ -60,6 +60,7 @@ docs:
       
       - [APS | Getting Started Guide](https://get-started.aps.autodesk.com/)
       - [APS | Data Management REST API Reference](https://aps.autodesk.com/en/docs/data/v2/reference/http/)
+      - [APS | OpenAPI Specifications](https://github.com/autodesk-platform-services/aps-sdk-openapi)
   type: text/markdown
 bundled: false
 extensions:
@@ -67,3 +68,6 @@ extensions:
     ignore:
       - node_modules
       - .git
+    presets:
+      request:
+        type: http

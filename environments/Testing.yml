@@ -3,7 +3,7 @@ color: "#2E8A54"
 variables:
   - secret: true
     name: APS_CLIENT_ID
+    description: ""
   - secret: true
     name: APS_CLIENT_SECRET
-  - secret: true
-    name: APS_ACCESS_TOKEN
+    description: ""
